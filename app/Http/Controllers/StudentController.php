@@ -38,7 +38,7 @@ class StudentController extends Controller
 
             
         ]);
-        return redirect();
+        return redirect('/students');
     }
 
     /**
@@ -70,6 +70,7 @@ class StudentController extends Controller
      */
     public function destroy(Student $student)
     {
-        //
+      $student->delete();
+        return redirect()->route('students.index');
     }
 }

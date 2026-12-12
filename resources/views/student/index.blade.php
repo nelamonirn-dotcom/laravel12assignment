@@ -14,6 +14,7 @@
             <th>name</th>
             <th>email</th>
             <th>gender</th>
+            <th>Action</th>
         </tr>
         @foreach($student as $st)
         <tr>
@@ -22,6 +23,13 @@
             <td>{{$st->name}}</td>
             <td>{{$st->email}}</td>
             <td>{{$st->gender}}</td>
+           <td>
+             <form action="{{route('students.destroy', $st->id)}}" method="post">
+                @csrf
+                @method('DELETE')
+                <button type="submit">Delete</button>
+            </form>
+           </td>
         </tr>
         @endforeach
     </table>

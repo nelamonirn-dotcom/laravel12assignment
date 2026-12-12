@@ -12,7 +12,8 @@ class StudentController extends Controller
      */
     public function index()
     {
-        //
+        $student = Student::all();
+        return view('student.index', compact('student'));
     }
 
     /**
@@ -37,6 +38,7 @@ class StudentController extends Controller
 
             
         ]);
+        return redirect();
     }
 
     /**

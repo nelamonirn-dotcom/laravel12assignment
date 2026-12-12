@@ -50,7 +50,7 @@ class StudentController extends Controller
 
             
         ]);
-        return redirect('/students');
+        return redirect('/students/create')->with('success', 'Student created successfully.');
     }
 
     /**

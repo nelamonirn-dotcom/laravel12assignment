@@ -8,6 +8,11 @@
 <body>
     <h1>Student Entry</h1>
    <a href="{{route('students.index')}}"> Back to index</a>
+    @session("success")
+    <P>{{ $value }}</P>
+    @endsession
+   
+   
     <form action="{{route('students.store')}}" method="POST">
         @csrf 
         <label for="">Name:</label><br>

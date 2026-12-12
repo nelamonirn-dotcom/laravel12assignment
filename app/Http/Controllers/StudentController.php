@@ -29,6 +29,18 @@ class StudentController extends Controller
      */
     public function store(Request $request)
     {
+
+        $request->validate([
+            'name' => 'max:50|required',
+            'email' => 'max:30|required|email',
+            'phone' => 'max:20|required|string',
+            'gender' => 'required',
+
+        ]);
+
+        
+
+
         $student = new Student();
         $student->create([
             'name' =>$request->name,

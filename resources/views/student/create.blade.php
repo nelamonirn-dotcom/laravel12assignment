@@ -12,6 +12,9 @@
         @csrf 
         <label for="">Name:</label><br>
         <input type="text" name="name" placeholder="Enter your name"><br>
+        @error('name')
+            <p>{{ $message }}</p>
+        @enderror
         <label for="">E-mail:</label><br>
         <input type="text" name="email" placeholder="Enter email"><br>
         <label for="">Phone:</label><br>

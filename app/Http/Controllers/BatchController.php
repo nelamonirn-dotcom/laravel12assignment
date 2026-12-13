@@ -28,7 +28,13 @@ class BatchController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        
+        $bacth = new Batch();
+        $bacth->create([
+            'name' => $request->name,
+            'round' => $request->round
+        ]);
+         return redirect('/students/create');
     }
 
     /**

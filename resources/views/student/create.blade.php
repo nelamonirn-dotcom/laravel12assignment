@@ -8,11 +8,22 @@
 </head>
 
 <body>
-    <h1>Student Entry</h1>
+
+  <h1>Student Entry</h1>
     <a href="{{route('students.index')}}"> Back to index</a>
     @session("success")
     <P>{{ $value }}</P>
     @endsession
+
+    <h1>Student Batch Entry</h1>
+    <form action="{{route('batches.store')}}" method="POST">
+        @csrf
+        <input type="text" name="name" placeholder="Enter batch name"><br> <br>
+        <input type="number" name="round" placeholder="Enter batch round"><br> <br>
+        <button type="submit">Submit</button>
+
+    </form>
+  
 
 
     <form action="{{route('students.store')}}" method="POST">

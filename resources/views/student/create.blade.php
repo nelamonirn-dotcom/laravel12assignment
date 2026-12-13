@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+
 <body>
     <h1>Student Entry</h1>
-   <a href="{{route('students.index')}}"> Back to index</a>
+    <a href="{{route('students.index')}}"> Back to index</a>
     @session("success")
     <P>{{ $value }}</P>
     @endsession
-   
-   
+
+
     <form action="{{route('students.store')}}" method="POST">
-        @csrf 
+        @csrf
         <label for="">Name:</label><br>
         <input type="text" name="name" placeholder="Enter your name"><br>
         @error('name')
-            <p>{{ $message }}</p>
+        <p>{{ $message }}</p>
         @enderror
         <label for="">E-mail:</label><br>
         <input type="text" name="email" placeholder="Enter email"><br>
@@ -27,8 +29,15 @@
         <label for="">Gender:</label><br>
         <input type="radio" name="gender" value="male">Male
         <input type="radio" name="gender" value="female">Female <br>
+        <select name="batch">
+            <option value="" selected disabled>Select one</option>
+            @foreach($batches as $batch)
+            <option value="{{$batch['id']}}">{{$batch['name']}} - {{$batch['round']}}</option>
+            @endforeach
+        </select><br>
         <button type="submit">Submit</button>
 
     </form>
 </body>
+
 </html>

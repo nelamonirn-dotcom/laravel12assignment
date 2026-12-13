@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Batch;
 use App\Models\Student;
+
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
@@ -21,7 +23,8 @@ class StudentController extends Controller
      */
     public function create()
     {
-        return view('student.create');
+        $batches = Batch::all();
+        return view('student.create', compact('batches'));
     }
 
     /**
@@ -35,20 +38,22 @@ class StudentController extends Controller
             'email' => 'max:30|required|email',
             'phone' => 'max:20|required|string',
             'gender' => 'required',
+            'batch' => 'required'
 
         ]);
 
-        
+
 
 
         $student = new Student();
         $student->create([
-            'name' =>$request->name,
-            'email' =>$request->email,
-            'phone' =>$request->phone,
-            'gender' =>$request->gender,
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'gender' => $request->gender,
+            'batch_id' => $request->batch,
 
-            
+
         ]);
         return redirect('/students/create')->with('success', 'Student created successfully.');
     }
@@ -82,7 +87,7 @@ class StudentController extends Controller
      */
     public function destroy(Student $student)
     {
-      $student->delete();
+        $student->delete();
         return redirect()->route('students.index');
     }
 }
